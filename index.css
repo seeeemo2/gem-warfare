@@ -1,0 +1,821 @@
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;500;600;700&display=swap');
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: #0f172a;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  width: 100vw;
+}
+
+#root {
+  height: 100%;
+  width: 100%;
+}
+
+.font-fredoka {
+  font-family: 'Fredoka', sans-serif;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.custom-scrollbar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+}
+
+/* Boss Fight Styles */
+.boss-container {
+  position: absolute;
+  top: 20px;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  pointer-events: none;
+  transition: transform 0.1s ease-out;
+}
+
+.boss-health-bar {
+  width: 80%;
+  height: 30px;
+  background-color: #333;
+  margin: 0 auto;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #fff;
+  box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+.boss-health-fill {
+  height: 100%;
+  background-color: #ff5555;
+  transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.boss-health-text {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: bold;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.boss-image-container {
+  position: relative;
+  width: 200px;
+  height: 200px;
+  margin: 10px auto;
+}
+
+.boss-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.boss-hit {
+  animation: bossHit 0.3s ease;
+}
+
+.boss-attack {
+  transform: scale(1.1);
+  filter: brightness(1.5);
+}
+
+.boss-attack-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle, rgba(255,0,0,0.5) 0%, rgba(255,0,0,0) 70%);
+  animation: bossAttackPulse 1s ease-out;
+  opacity: 0;
+}
+
+@keyframes bossHit {
+  0% { transform: translateX(0); }
+  25% { transform: translateX(-5px); }
+  50% { transform: translateX(5px); }
+  75% { transform: translateX(-5px); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes bossAttackPulse {
+  0% { transform: scale(0.5); opacity: 0.8; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+.shake {
+  animation: screenShake 0.5s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes screenShake {
+  10%, 90% { transform: translate3d(-1px, 0, 0); }
+  20%, 80% { transform: translate3d(2px, 0, 0); }
+  30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+  40%, 60% { transform: translate3d(4px, 0, 0); }
+}
+
+/* Ultimate Button Styles */
+.ultimate-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.ultimate-button {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  background: #333;
+  position: relative;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.ultimate-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.ultimate-button.ready {
+  animation: pulse 1.5s infinite;
+}
+
+.ultimate-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.ultimate-icon {
+  width: 70%;
+  height: 70%;
+  background: #222;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+}
+
+.ultimate-icon-svg {
+  width: 60%;
+  height: 60%;
+  color: #ffcc00;
+}
+
+.ultimate-text {
+  position: absolute;
+  bottom: -25px;
+  font-size: 12px;
+  font-weight: bold;
+  color: white;
+  text-align: center;
+  width: 100%;
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.8);
+  z-index: 3;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0.7); }
+  70% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(255, 204, 0, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 204, 0, 0); }
+}
+
+/* --- IMPROVED ANIMATIONS --- */
+
+/* 1. Refined Match Pop: Scale up, Flash, then Shrink */
+@keyframes matchPopNew {
+  0% {
+    transform: scale(1);
+    filter: brightness(1);
+    opacity: 1;
+  }
+
+  40% {
+    transform: scale(1.15);
+    filter: brightness(2) drop-shadow(0 0 10px white);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+.tile-match {
+  animation: matchPopNew 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+  z-index: 50 !important;
+  pointer-events: none;
+  position: relative;
+}
+
+.tile-match::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.8) 0%, transparent 60%);
+  transform: translate(-50%, -50%) scale(0);
+  animation: burst 0.3s ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* 2. Soft Bounce on Land */
+@keyframes softBounce {
+  0% {
+    transform: translateY(-20px);
+    opacity: 1;
+  }
+
+  60% {
+    transform: translateY(4px);
+  }
+
+  80% {
+    transform: translateY(-2px);
+  }
+
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.tile-fall-land {
+  animation: softBounce 0.18s ease-out forwards;
+}
+
+/* 3. Electric Beams */
+@keyframes beamHorizontal {
+  0% {
+    transform: scaleX(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@keyframes beamVertical {
+  0% {
+    transform: scaleY(0);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scaleY(1);
+    opacity: 0;
+  }
+}
+
+.electric-beam-h {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, transparent, #ffeb3b 20%, #fff 50%, #ffeb3b 80%, transparent);
+  transform-origin: center;
+  animation: beamHorizontal 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  filter: drop-shadow(0 0 10px #ffeb3b);
+  z-index: 100;
+  pointer-events: none;
+}
+
+.electric-beam-v {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 8px;
+  height: 100%;
+  background: linear-gradient(180deg, transparent, #ffeb3b 20%, #fff 50%, #ffeb3b 80%, transparent);
+  transform-origin: center;
+  animation: beamVertical 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  filter: drop-shadow(0 0 10px #ffeb3b);
+  z-index: 100;
+  pointer-events: none;
+}
+
+/* 4. Bomb Explosion: Shockwave ring */
+@keyframes shockwaveExpand {
+  0% {
+    transform: translate(-50%, -50%) scale(0.2);
+    opacity: 1;
+    border-width: 6px;
+  }
+
+  70% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0.6;
+    border-width: 2px;
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(4);
+    opacity: 0;
+    border-width: 0;
+  }
+}
+
+.bomb-shockwave {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  border: 4px solid #ff5722;
+  border-radius: 50%;
+  animation: shockwaveExpand 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  z-index: 99;
+  pointer-events: none;
+  box-shadow: 0 0 20px #ff5722, inset 0 0 20px #ff5722;
+}
+
+/* 5. Color Flash: Screen-wide flash */
+@keyframes screenFlashWhite {
+
+  0%,
+  100% {
+    opacity: 0;
+  }
+
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.color-flash-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(138, 43, 226, 0.6) 50%, transparent 100%);
+  animation: screenFlashWhite 0.8s ease-in-out forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+@keyframes colorAbsorb {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  50% {
+    transform: scale(1.2);
+    opacity: 0.8;
+    filter: brightness(2);
+  }
+
+  100% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+}
+
+.gem-glow {
+  animation: colorAbsorb 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards !important;
+  filter: brightness(1.5) drop-shadow(0 0 15px currentColor);
+}
+
+@keyframes pulseGlow {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* 6. Screen Shake */
+@keyframes shakeScreen {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  10% {
+    transform: translate(-5px, 5px);
+  }
+
+  30% {
+    transform: translate(5px, -5px);
+  }
+
+  50% {
+    transform: translate(-5px, -5px);
+  }
+
+  70% {
+    transform: translate(5px, 5px);
+  }
+
+  90% {
+    transform: translate(-2px, 2px);
+  }
+
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.screen-shake {
+  animation: shakeScreen 0.4s cubic-bezier(.36, .07, .19, .97) both;
+}
+
+/* 7. Missile Effects */
+@keyframes missileFlight {
+  0% {
+    top: var(--start-y);
+    left: var(--start-x);
+    transform: scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+    transform: scale(1.2) rotate(var(--angle));
+  }
+
+  100% {
+    top: var(--target-y);
+    left: var(--target-x);
+    transform: scale(1) rotate(var(--angle));
+  }
+}
+
+.missile-projectile {
+  position: absolute;
+  z-index: 100;
+  pointer-events: none;
+  animation: missileFlight 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+.missile-body {
+  position: relative;
+  filter: drop-shadow(0 0 8px orange);
+}
+
+.missile-trail {
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 30px;
+  background: linear-gradient(to bottom, #ffaa00, transparent);
+  border-radius: 4px;
+  opacity: 0.9;
+}
+
+.missile-target-active {
+  box-shadow: 0 0 0 3px red, 0 0 15px red;
+  filter: brightness(1.3);
+  animation: pulseGlow 0.2s infinite;
+}
+
+/* 8. Swap Animations */
+@keyframes shakeInvalid {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  20% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  40% {
+    transform: translateX(5px) rotate(5deg);
+  }
+
+  60% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+
+  80% {
+    transform: translateX(5px) rotate(5deg);
+  }
+}
+
+.shake-invalid {
+  animation: shakeInvalid 0.3s ease-in-out;
+}
+
+/* 9. Floating Text */
+@keyframes floatUpFade {
+    0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 0;
+    }
+    20% {
+        transform: translate(-50%, -150%) scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: translate(-50%, -300%) scale(1);
+        opacity: 0;
+    }
+}
+
+.floating-text {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1000;
+    font-weight: 900;
+    text-shadow: 2px 2px 0 #000;
+    white-space: nowrap;
+    animation: floatUpFade 1.2s ease-out forwards;
+}
+
+/* 10. Ultimate Cinematic Overlay */
+@keyframes cinematicFadeIn {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+
+.cinematic-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7);
+    z-index: 900;
+    animation: cinematicFadeIn 0.3s ease-out forwards;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.cinematic-spotlight {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.8);
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* 11. Red Vignette for Damage */
+@keyframes vignetteFlash {
+    0% { opacity: 0; }
+    20% { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* Intro Animation Styles */
+.intro-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #0f172a; /* Dark background matching body */
+  background: radial-gradient(circle at center, #1e293b 0%, #000000 100%);
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.gems-container {
+  position: relative;
+  width: 300px;
+  height: 300px;
+  animation: containerRotate 10s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.gems-container.imploding .intro-gem {
+  animation: gemImplode 0.2s ease-in forwards !important;
+}
+
+.intro-gem {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  box-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+  transition: transform 0.2s;
+}
+
+.intro-gem img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  animation: gemFloat 2s ease-in-out infinite alternate;
+}
+
+.intro-gem.bomb {
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 0 15px #ff4444);
+}
+
+.intro-gem.color-bomb {
+  bottom: 20%;
+  left: 10%;
+  filter: drop-shadow(0 0 15px #aa44ff);
+}
+
+.intro-gem.electric {
+  bottom: 20%;
+  right: 10%;
+  filter: drop-shadow(0 0 15px #44aaff);
+}
+
+@keyframes gemFloat {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(5deg); }
+}
+
+@keyframes gemImplode {
+  0% {
+    top: auto; left: auto; bottom: auto; right: auto;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%) scale(0.1);
+    opacity: 0;
+  }
+}
+
+.intro-flash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: white;
+  animation: flashFade 0.5s ease-out forwards;
+  z-index: 10001;
+}
+
+@keyframes flashFade {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+.intro-logo-container {
+  position: absolute;
+  z-index: 10002;
+  opacity: 0;
+  transform: scale(0.5);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.intro-logo-container.visible {
+  animation: logoReveal 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes logoReveal {
+  0% { opacity: 0; transform: scale(0.5); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.game-logo {
+  position: relative;
+  text-align: center;
+}
+
+.logo-img {
+  max-width: 80vw;
+  max-height: 40vh;
+  filter: drop-shadow(0 0 20px rgba(255, 215, 0, 0.6));
+}
+
+.logo-text {
+  display: none;
+  font-family: 'Fredoka', sans-serif;
+  font-size: 4rem;
+  font-weight: 900;
+  color: #fff;
+  text-transform: uppercase;
+  text-shadow: 0 0 10px #ff00de, 0 0 20px #ff00de, 0 0 30px #ff00de;
+  letter-spacing: 2px;
+}
+
+/* Fallback text if image missing */
+.text-logo .logo-text {
+  display: block;
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+  animation: pulseGlow 2s infinite;
+  pointer-events: none;
+}
+
+.particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+.particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: var(--color);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--color);
+  animation: particleFly 1s ease-out forwards;
+  animation-delay: var(--delay);
+}
+
+@keyframes particleFly {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; }
+}
